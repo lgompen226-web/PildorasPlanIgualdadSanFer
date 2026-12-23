@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Píldoras informativas del Plan de Igualdad con IA · Infografía de proceso</title>
+<style>
+  @page { size: A4 portrait; margin: 10mm 12mm; }
+  body { margin: 0; background: #F4F7F5; }
+  #gt-infografia { --verde:#007A33; --tinta:#1E2A23; --gris:#4A5A50; --linea:#DDE5DF;
+    --deleg:#1F5FAD; --desc:#7A4BB0; --disc:#A64B12; --dili:#007A33; --docente:#0E5C4A; --ia:#8A4B00;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--tinta);
+    max-width: 800px; margin: 0 auto; background: #fff; padding: 28px 32px; line-height: 1.45; font-size: 15px; box-sizing: border-box; }
+  #gt-infografia * { box-sizing: border-box; }
+  #gt-infografia h1 { font-size: 26px; line-height: 1.2; margin: 6px 0 8px; color: var(--verde); }
+  #gt-infografia h2 { font-size: 18px; margin: 0 0 10px; color: var(--verde); display: flex; align-items: center; gap: 8px; }
+  #gt-infografia h2 .num { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: var(--verde); color: #fff; font-size: 13px; align-items: center; justify-content: center; flex: none; }
+  #gt-infografia p { margin: 0 0 8px; }
+  #gt-infografia section { margin: 0 0 22px; }
+  #gt-infografia .etiqueta { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--gris); margin: 0; }
+  #gt-infografia header { border-bottom: 4px solid var(--verde); padding-bottom: 14px; margin-bottom: 20px; }
+  #gt-infografia .meta { align-items: center; display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+  #gt-infografia .meta li { font-size: 13px; border: 1px solid var(--linea); border-radius: 999px; padding: 3px 10px; color: var(--gris); }
+  #gt-infografia .modo { display: inline-flex; align-items: center; gap: 6px; background: var(--verde); color: #fff; font-weight: 700; padding: 5px 12px; border-radius: 6px; font-size: 14px; }
+  #gt-infografia .autora { font-size: 15px; margin: 0; }
+  #gt-infografia .timeline { list-style: none; margin: 0; padding: 0; }
+  #gt-infografia .step { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 10px 12px; border: 1px solid var(--linea); border-left-width: 6px; border-radius: 8px; margin-bottom: 8px; break-inside: avoid; }
+  #gt-infografia .step.docente { border-left-color: var(--docente); background: #F1F7F5; }
+  #gt-infografia .step.ia { border-left-color: var(--ia); background: #FBF5EE; }
+  #gt-infografia .quien { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
+  #gt-infografia .docente .quien { color: var(--docente); }
+  #gt-infografia .ia .quien { color: var(--ia); }
+  #gt-infografia .verbo { font-weight: 700; }
+  #gt-infografia .nota { border-left: 4px solid var(--verde); background: #EEF6F1; padding: 8px 12px; border-radius: 0 6px 6px 0; font-size: 14px; margin: 8px 0 0; break-inside: avoid; }
+  #gt-infografia .nota b { color: var(--verde); }
+  #gt-infografia .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #gt-infografia .card { border: 1px solid var(--linea); border-radius: 8px; overflow: hidden; break-inside: avoid; background: #fff; }
+  #gt-infografia .card h3 { margin: 0; color: #fff; font-size: 15px; padding: 6px 12px; }
+  #gt-infografia .card .cuerpo { padding: 10px 12px; font-size: 14px; }
+  #gt-infografia .card .ensena { border-top: 1px dashed var(--linea); padding-top: 6px; margin-top: 6px; color: var(--gris); }
+  #gt-infografia .card .ensena b { color: var(--tinta); }
+  #gt-infografia .c-deleg h3 { background: var(--deleg); }
+  #gt-infografia .c-desc h3 { background: var(--desc); }
+  #gt-infografia .c-disc h3 { background: var(--disc); }
+  #gt-infografia .c-dili h3 { background: var(--dili); }
+  #gt-infografia .prompt { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13.5px; background: #FAFAF7; border: 1px solid var(--linea); border-radius: 8px; padding: 12px 14px; break-inside: avoid; }
+  #gt-infografia .prompt p { margin: 0 0 6px; }
+  #gt-infografia .mk { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #fff; padding: 1px 6px; border-radius: 4px; margin-right: 6px; }
+  #gt-infografia .mk-ctx { background: #1F5FAD; } #gt-infografia .mk-tar { background: #7A4BB0; }
+  #gt-infografia .mk-for { background: #A64B12; } #gt-infografia .mk-cri { background: #007A33; }
+  #gt-infografia .anade { border: 2px dashed #A64B12; border-radius: 8px; padding: 8px 12px; margin-top: 10px; font-size: 14px; break-inside: avoid; }
+  #gt-infografia .anade b { color: #A64B12; }
+  #gt-infografia ul { margin: 0; padding-left: 20px; }
+  #gt-infografia li { margin-bottom: 4px; }
+  #gt-infografia .dua li b { color: var(--verde); }
+  #gt-infografia .check { list-style: none; padding: 0; }
+  #gt-infografia .check li { padding-left: 26px; position: relative; }
+  #gt-infografia .check li::before { content: ""; position: absolute; left: 0; top: 2px; width: 15px; height: 15px; border: 2px solid var(--verde); border-radius: 3px; }
+  #gt-infografia .pasos { counter-reset: p; list-style: none; padding: 0; }
+  #gt-infografia .pasos li { counter-increment: p; padding-left: 34px; position: relative; margin-bottom: 8px; }
+  #gt-infografia .pasos li::before { content: counter(p); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--verde); color: var(--verde); font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+  #gt-infografia .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  #gt-infografia .dato { border: 1px solid var(--linea); border-radius: 8px; padding: 10px 12px; break-inside: avoid; }
+  #gt-infografia .dato strong { display: block; font-size: 22px; color: var(--verde); }
+  #gt-infografia footer p { margin: 0; }
+  #gt-infografia footer { border-top: 1px solid var(--linea); padding-top: 10px; font-size: 12px; color: var(--gris); }
+  #gt-infografia .leyenda { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; margin: 0 0 10px; }
+  #gt-infografia .leyenda span { display: inline-flex; align-items: center; gap: 5px; }
+  @media (max-width: 600px) {
+    #gt-infografia { padding: 18px 16px; }
+    #gt-infografia .cards, #gt-infografia .dos { grid-template-columns: 1fr; }
+    #gt-infografia .step { grid-template-columns: 1fr; gap: 4px; }
+  }
+  @media print {
+    body { background: #fff; }
+    #gt-infografia { max-width: none; padding: 0; font-size: 11pt; }
+    #gt-infografia .step, #gt-infografia .card, #gt-infografia .nota, #gt-infografia .prompt { break-inside: avoid; }
+    #gt-infografia { line-height: 1.32; }
+    #gt-infografia section { margin-bottom: 9px; }
+    #gt-infografia footer { padding-top: 6px; break-inside: avoid; }
+    #gt-infografia header { margin-bottom: 12px; padding-bottom: 8px; }
+    #gt-infografia h1 { font-size: 20pt; margin: 2px 0 4px; }
+    #gt-infografia h2 { font-size: 13.5pt; margin-bottom: 6px; }
+    #gt-infografia .step { padding: 4px 10px; margin-bottom: 4px; grid-template-columns: 80px 1fr; }
+    #gt-infografia .card h3 { padding: 4px 10px; font-size: 12pt; }
+    #gt-infografia footer { font-size: 9pt; }
+    #gt-infografia .card .cuerpo, #gt-infografia .step div, #gt-infografia .nota, #gt-infografia .anade, #gt-infografia .prompt { font-size: 11pt; }
+    #gt-infografia .card .cuerpo { padding: 7px 10px; }
+    #gt-infografia .nota { padding: 5px 10px; }
+    #gt-infografia h2 { break-after: avoid; }
+    #gt-infografia .dato { padding: 5px 10px; }
+    #gt-infografia .dato strong { display: inline; font-size: 12pt; margin-right: 6px; }
+    #gt-infografia .prompt { padding: 8px 12px; }
+    #gt-infografia .prompt p { margin-bottom: 3px; }
+    #gt-infografia .anade { margin-top: 6px; padding: 5px 10px; }
+    #gt-infografia li { margin-bottom: 2px; }
+    #gt-infografia * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div id="gt-infografia">
+
+<header>
+  <p class="etiqueta">Infografía de proceso · Banco de tareas del GT «IA en la práctica docente»</p>
+  <h1>Píldoras informativas del Plan de Igualdad con IA</h1>
+  <p class="autora">Así lo hizo <b>Ana Delia Sotelo Molero</b></p>
+  <ul class="meta">
+    <li>Primaria · Varios niveles</li>
+    <li>Línea b) Documentación docente</li>
+    <li>Punto de partida: documento propio previo</li>
+    <li>Gemini y NotebookLM</li>
+    <li>3 sesiones</li>
+  <li style="border:none;padding:0;"><span class="modo"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a6 6 0 1 0 6 6" fill="none" stroke="#ffffff" stroke-width="2"/><path d="M11 1l3 1-1 3" fill="none" stroke="#ffffff" stroke-width="2"/></svg>Modo: Aumentación</span></li>
+  </ul>
+
+</header>
+
+<section id="partida">
+  <h2><span class="num">1</span>El punto de partida</h2>
+  <p>Ana quería dar a conocer a las familias y al claustro las líneas principales del Plan de Igualdad del centro. Lo resolvió con tres píldoras en vídeo corto: <b>lenguaje no sexista</b>, <b>prevención de la violencia de género</b> y <b>juguetes no sexistas</b>.</p>
+  <p>No empezó de cero: partió de un documento suyo previo. <b>Resultado:</b> tres vídeos cortos en 3 sesiones, con varias pasadas de revisión del ritmo y la locución.</p>
+</section>
+
+<section id="flujo">
+  <h2><span class="num">2</span>El flujo, paso a paso</h2>
+  <div class="leyenda">
+    <span><svg width="16" height="16" viewBox="0 0 16 16" role="img" aria-label="Icono de persona"><circle cx="8" cy="5" r="3" fill="#0E5C4A"/><path d="M2 15c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5z" fill="#0E5C4A"/></svg><b style="color:#0E5C4A;">Docente</b></span>
+    <span><svg width="16" height="16" viewBox="0 0 16 16" role="img" aria-label="Icono de IA"><rect x="2" y="4" width="12" height="10" rx="2" fill="none" stroke="#8A4B00" stroke-width="2"/><circle cx="6" cy="9" r="1.3" fill="#8A4B00"/><circle cx="10" cy="9" r="1.3" fill="#8A4B00"/><path d="M8 1v3" stroke="#8A4B00" stroke-width="2"/></svg><b style="color:#8A4B00;">IA</b></span>
+  </div>
+  <ol class="timeline">
+    <li class="step docente"><span class="quien">1 · Docente</span><div><span class="verbo">Define</span> el planteamiento coeducativo, los tres temas y a quién van dirigidos (familias y claustro), a partir de su documento previo.</div></li>
+    <li class="step ia"><span class="quien">2 · IA</span><div><span class="verbo">Sintetiza</span> cada tema y <span class="verbo">propone</span> un guion breve (Gemini), con el tono cercano y la estructura que Ana le marca.</div></li>
+    <li class="step docente"><span class="quien">3 · Docente</span><div><span class="verbo">Lleva</span> los guiones a NotebookLM.</div></li>
+    <li class="step ia"><span class="quien">4 · IA</span><div><span class="verbo">Genera</span> los tres vídeos cortos (NotebookLM).</div></li>
+    <li class="step docente"><span class="quien">5 · Docente</span><div><span class="verbo">Revisa</span> cada vídeo y <span class="verbo">ajusta</span> el ritmo y la locución en varias pasadas. Comprueba que los conceptos son precisos y que no hay sesgos ni estereotipos.</div></li>
+    <li class="step docente"><span class="quien">6 · Docente</span><div><span class="verbo">Decide</span> cómo y dónde se difunden. Esta parte no la delega.</div></li>
+  </ol>
+  <p class="nota"><b>Qué nos enseña ·</b> es Aumentación porque no hay un solo encargo. Hay varias vueltas de pedir, revisar y volver a pedir, y cada herramienta hace una parte distinta: una escribe y la otra pone voz e imagen.</p>
+</section>
+
+<section id="cuatro-d">
+  <h2><span class="num">3</span>Las 4D en este caso</h2>
+  <div class="cards">
+    <div class="card c-deleg"><h3>Delegación</h3><div class="cuerpo">La IA hizo la síntesis de los temas, el guion y el vídeo. Ana se quedó con el planteamiento coeducativo, la supervisión del contenido y la decisión de difundir.<p class="ensena"><b>Qué nos enseña:</b> lo que no se delega es lo que tiene que ver con el criterio del centro: qué se dice y a quién llega.</p></div></div>
+    <div class="card c-desc"><h3>Descripción</h3><div class="cuerpo">Pidió informes y guiones breves sobre los tres temas, con el tono cercano, la estructura y el público (familias y claustro) ya decididos.<p class="ensena"><b>Qué nos enseña:</b> decir a quién va dirigido cambia el registro más que cualquier adjetivo.</p></div></div>
+    <div class="card c-disc"><h3>Discernimiento</h3><div class="cuerpo">Revisó cada vídeo en varias pasadas para comprobar la precisión de los conceptos de igualdad y que no hubiera sesgos ni estereotipos.<p class="ensena"><b>Qué nos enseña:</b> en temas de igualdad hay que revisar también la locución y las imágenes, no solo el texto.</p></div></div>
+    <div class="card c-dili"><h3>Diligencia</h3><div class="cuerpo">Usó solo herramientas autorizadas por la Consejería y no metió ninguna información personal, nombre ni imagen del alumnado.<p class="ensena"><b>Qué nos enseña:</b> si lo pruebas tú, pon en el vídeo o en su descripción que se ha hecho con apoyo de IA.</p></div></div>
+  </div>
+</section>
+
+<section id="prompt">
+  <h2><span class="num">4</span>Cómo lo pidió</h2>
+  <p>La ficha no trae el prompt literal; esto es lo que Ana cuenta que fijó:</p>
+  <div class="prompt">
+    <p><span class="mk mk-ctx">Contexto</span>Plan de Igualdad del centro, a partir de un documento propio. Público: familias y claustro.</p>
+    <p><span class="mk mk-tar">Tarea</span>Informes y guiones breves sobre lenguaje no sexista, violencia de género y juguetes no sexistas.</p>
+    <p><span class="mk mk-for">Formato</span>Guion breve con estructura fija, pensado para vídeo corto.</p>
+    <p style="margin:0;"><span class="mk mk-cri">Criterios</span>Tono cercano.</p>
+  </div>
+  <div class="anade"><b>Si lo pruebas tú, añade…</b> una duración máxima por vídeo; que no use jerga; que no haya estereotipos (pedido desde el principio, no solo comprobado al final); y que se ajuste al texto del Plan de tu centro.</div>
+</section>
+
+<section id="dua">
+  <h2><span class="num">5</span>Para todo el público: familias y claustro (DUA)</h2>
+    <ul class="dua">
+    <li><b>Implicación:</b> píldoras breves con situaciones cotidianas, que cada persona ve cuando quiere y a su ritmo.</li>
+    <li><b>Representación:</b> locución en audio junto con el apoyo visual del vídeo, sin jerga técnica.</li>
+    <li><b>Acción y expresión:</b> varias formas de responder: comentarios en la plataforma del centro, encuestas breves o debates en tutorías y claustro.</li>
+  </ul>
+  <p style="margin-top:8px;">Comprobado por la autora: se mantiene el mismo objetivo y no infantiliza. Marco citado en la ficha: Decreto 101/2023, de 9 de mayo (arts. 4.d y 7); compruébalo en BOJA.</p>
+  <p class="nota"><b>Qué nos enseña ·</b> si añades subtítulos y una transcripción, las píldoras llegan también a quien no puede o no quiere escuchar el audio.</p>
+</section>
+
+<div class="dos">
+<section id="pruebalo">
+  <h2><span class="num">6</span>Si quieres probarlo</h2>
+  <ol class="pasos">
+    <li>Elige un documento del centro que casi nadie lee y quédate con 2 o 3 ideas.</li>
+    <li>Pide un guion breve para cada idea, diciendo el público, el tono y la duración.</li>
+    <li>Genera el vídeo y revísalo entero antes de compartirlo: lo que dice, cómo lo dice y lo que se ve.</li>
+  </ol>
+</section>
+
+<section id="comprueba">
+  <h2><span class="num">7</span>Antes de usarlo, comprueba</h2>
+  <ul class="check">
+    <li>Que el contenido coincide con el Plan de Igualdad vigente de tu centro.</li>
+    <li>La locución: pronunciación, nombres propios y ritmo.</li>
+    <li>Que no aparecen imágenes del alumnado ni del centro que permitan identificar a nadie.</li>
+    <li>Que el vídeo indica que se ha elaborado con apoyo de IA.</li>
+  </ul>
+</section>
+</div>
+
+<footer>
+  <p>Píldoras informativas del Plan de Igualdad con IA · Grupo de Trabajo "IA en la práctica docente", CEIP San Fernando, curso 2026/2027 · CC BY-NC-SA 4.0. Basado en el marco AI Fluency de R. Dakan y J. Feller (con Anthropic), CC BY-NC-SA 4.0. Elaborado con apoyo de IA generativa; contenido revisado por el profesorado autor.<br><b>Autoría de la actividad: Ana Delia Sotelo Molero</b></p>
+</footer>
+
+</div>
+</body>
+</html>
